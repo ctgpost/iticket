@@ -1,0 +1,643 @@
+[
+  {
+    "name": "booking",
+    "fields": [
+      {
+        "name": "BookingNumber",
+        "type": "text",
+        "description": "Unique booking reference number",
+        "options": null
+      },
+      {
+        "name": "PassengerName",
+        "type": "text",
+        "description": "Name of the passenger",
+        "options": null
+      },
+      {
+        "name": "PassportNumber",
+        "type": "text",
+        "description": "Passport number",
+        "options": null
+      },
+      {
+        "name": "Destination",
+        "type": "text",
+        "description": "Travel destination",
+        "options": null
+      },
+      {
+        "name": "DepartureDate",
+        "type": "datetime",
+        "description": "Flight departure date",
+        "options": null
+      },
+      {
+        "name": "ReturnDate",
+        "type": "datetime",
+        "description": "Flight return date",
+        "options": null
+      },
+      {
+        "name": "Amount",
+        "type": "number",
+        "description": "Total booking amount",
+        "options": null
+      },
+      {
+        "name": "Status",
+        "type": "text",
+        "description": "Booking status",
+        "options": [
+          "Confirmed",
+          "Pending",
+          "Cancelled"
+        ]
+      },
+      {
+        "name": "CreatedBy",
+        "type": "text",
+        "description": "User who created the booking",
+        "options": null
+      }
+    ]
+  },
+  {
+    "name": "ticket_purchase",
+    "fields": [
+      {
+        "name": "PurchaseNumber",
+        "type": "text",
+        "description": "Purchase reference number",
+        "options": null
+      },
+      {
+        "name": "AgentName",
+        "type": "text",
+        "description": "Agent or airline name",
+        "options": null
+      },
+      {
+        "name": "TicketCount",
+        "type": "number",
+        "description": "Number of tickets purchased",
+        "options": null
+      },
+      {
+        "name": "TotalCost",
+        "type": "number",
+        "description": "Total purchase cost",
+        "options": null
+      },
+      {
+        "name": "PurchaseDate",
+        "type": "datetime",
+        "description": "Date of purchase",
+        "options": null
+      },
+      {
+        "name": "Route",
+        "type": "text",
+        "description": "Flight route",
+        "options": null
+      },
+      {
+        "name": "IsLocked",
+        "type": "bool",
+        "description": "Whether purchase is locked",
+        "options": null
+      },
+      {
+        "name": "SupplierContact",
+        "type": "text",
+        "description": "Supplier contact information",
+        "options": null
+      },
+      {
+        "name": "PaymentMethod",
+        "type": "text",
+        "description": "Payment method used",
+        "options": [
+          "Bank Transfer",
+          "Credit Card",
+          "Cash",
+          "Cheque"
+        ]
+      },
+      {
+        "name": "PaymentStatus",
+        "type": "text",
+        "description": "Payment status",
+        "options": [
+          "Paid",
+          "Pending",
+          "Partial"
+        ]
+      },
+      {
+        "name": "Notes",
+        "type": "text",
+        "description": "Additional notes",
+        "options": null
+      },
+      {
+        "name": "Country",
+        "type": "text",
+        "description": "Country name for this purchase",
+        "options": null
+      },
+      {
+        "name": "AirlineCode",
+        "type": "text",
+        "description": "Selected airline IATA code",
+        "options": null
+      },
+      {
+        "name": "TicketCategory",
+        "type": "text",
+        "description": "Ticket class category",
+        "options": [
+          "Economy",
+          "Premium Economy",
+          "Business",
+          "First Class",
+          "Charter"
+        ]
+      },
+      {
+        "name": "VariantId",
+        "type": "text",
+        "description": "Variant group identifier",
+        "options": null
+      },
+      {
+        "name": "VariantIndex",
+        "type": "number",
+        "description": "Index of variant in group",
+        "options": null
+      },
+      {
+        "name": "TotalVariants",
+        "type": "number",
+        "description": "Total variants in group",
+        "options": null
+      }
+    ]
+  },
+  {
+    "name": "umrah_package",
+    "fields": [
+      {
+        "name": "PilgrimName",
+        "type": "text",
+        "description": "Name of pilgrim",
+        "options": null
+      },
+      {
+        "name": "PNR",
+        "type": "text",
+        "description": "Passenger Name Record",
+        "options": null
+      },
+      {
+        "name": "PassportNumber",
+        "type": "text",
+        "description": "Passport number",
+        "options": null
+      },
+      {
+        "name": "FlightAirline",
+        "type": "text",
+        "description": "Flight and airline details",
+        "options": null
+      },
+      {
+        "name": "DepartureDate",
+        "type": "datetime",
+        "description": "Departure date",
+        "options": null
+      },
+      {
+        "name": "ReturnDate",
+        "type": "datetime",
+        "description": "Return date",
+        "options": null
+      },
+      {
+        "name": "ApproverName",
+        "type": "text",
+        "description": "Name of approver",
+        "options": null
+      },
+      {
+        "name": "ReferenceAgency",
+        "type": "text",
+        "description": "Reference agency name",
+        "options": null
+      },
+      {
+        "name": "EmergencyContact",
+        "type": "text",
+        "description": "Emergency flight contact",
+        "options": null
+      },
+      {
+        "name": "MobileNumber",
+        "type": "text",
+        "description": "Mobile phone number",
+        "options": null
+      }
+    ]
+  },
+  {
+    "name": "umrah_non_package",
+    "fields": [
+      {
+        "name": "DepartureDateTime",
+        "type": "datetime",
+        "description": "Flight departure date and time",
+        "options": null
+      },
+      {
+        "name": "ReturnDate",
+        "type": "datetime",
+        "description": "Return date",
+        "options": null
+      },
+      {
+        "name": "PilgrimName",
+        "type": "text",
+        "description": "Name of pilgrim",
+        "options": null
+      },
+      {
+        "name": "PassportNumber",
+        "type": "text",
+        "description": "Passport number",
+        "options": null
+      },
+      {
+        "name": "RecorderName",
+        "type": "text",
+        "description": "Name of person recording entry",
+        "options": null
+      },
+      {
+        "name": "TotalAmount",
+        "type": "number",
+        "description": "Total amount",
+        "options": null
+      },
+      {
+        "name": "PaidAmount",
+        "type": "number",
+        "description": "Amount paid",
+        "options": null
+      },
+      {
+        "name": "Balance",
+        "type": "number",
+        "description": "Remaining balance",
+        "options": null
+      },
+      {
+        "name": "LastPaymentDate",
+        "type": "datetime",
+        "description": "Date of last payment",
+        "options": null
+      },
+      {
+        "name": "Comments",
+        "type": "text",
+        "description": "Additional comments",
+        "options": null
+      }
+    ]
+  },
+  {
+    "name": "country",
+    "fields": [
+      {
+        "name": "CountryName",
+        "type": "text",
+        "description": "Name of the country",
+        "options": null
+      },
+      {
+        "name": "Flag",
+        "type": "text",
+        "description": "Country flag emoji",
+        "options": null
+      },
+      {
+        "name": "AvailableTickets",
+        "type": "number",
+        "description": "Number of available tickets",
+        "options": null
+      },
+      {
+        "name": "PopularRoutes",
+        "type": "text",
+        "description": "Popular flight routes",
+        "options": null
+      }
+    ]
+  },
+  {
+    "name": "user",
+    "fields": [
+      {
+        "name": "Username",
+        "type": "text",
+        "description": "User login username",
+        "options": null
+      },
+      {
+        "name": "FullName",
+        "type": "text",
+        "description": "Full name of user",
+        "options": null
+      },
+      {
+        "name": "Email",
+        "type": "text",
+        "description": "Email address",
+        "options": null
+      },
+      {
+        "name": "Role",
+        "type": "text",
+        "description": "User role",
+        "options": [
+          "admin",
+          "manager",
+          "staff"
+        ]
+      },
+      {
+        "name": "IsActive",
+        "type": "bool",
+        "description": "Whether user is active",
+        "options": null
+      },
+      {
+        "name": "LastLogin",
+        "type": "datetime",
+        "description": "Last login timestamp",
+        "options": null
+      }
+    ]
+  },
+  {
+    "name": "system_setting",
+    "fields": [
+      {
+        "name": "SettingKey",
+        "type": "text",
+        "description": "Setting identifier key",
+        "options": null
+      },
+      {
+        "name": "SettingValue",
+        "type": "text",
+        "description": "Setting value",
+        "options": null
+      },
+      {
+        "name": "Description",
+        "type": "text",
+        "description": "Setting description",
+        "options": null
+      },
+      {
+        "name": "LastUpdated",
+        "type": "datetime",
+        "description": "Last update timestamp",
+        "options": null
+      }
+    ]
+  },
+  {
+    "name": "umrah_group_ticket",
+    "fields": [
+      {
+        "name": "GroupName",
+        "type": "text",
+        "description": "Name of the Umrah group",
+        "options": null
+      },
+      {
+        "name": "GroupLeader",
+        "type": "text",
+        "description": "Name of group leader",
+        "options": null
+      },
+      {
+        "name": "LeaderContact",
+        "type": "text",
+        "description": "Contact number of group leader",
+        "options": null
+      },
+      {
+        "name": "FlightNumber",
+        "type": "text",
+        "description": "Flight number",
+        "options": null
+      },
+      {
+        "name": "AirlineName",
+        "type": "text",
+        "description": "Airline name",
+        "options": null
+      },
+      {
+        "name": "Route",
+        "type": "text",
+        "description": "Flight route (e.g., Dhaka-Jeddah)",
+        "options": null
+      },
+      {
+        "name": "DepartureDateTime",
+        "type": "datetime",
+        "description": "Departure date and time",
+        "options": null
+      },
+      {
+        "name": "ReturnDateTime",
+        "type": "datetime",
+        "description": "Return date and time",
+        "options": null
+      },
+      {
+        "name": "TotalSeats",
+        "type": "number",
+        "description": "Total number of seats booked",
+        "options": null
+      },
+      {
+        "name": "SeatNumbers",
+        "type": "text",
+        "description": "Comma-separated seat numbers",
+        "options": null
+      },
+      {
+        "name": "PricePerSeat",
+        "type": "number",
+        "description": "Price per seat",
+        "options": null
+      },
+      {
+        "name": "TotalAmount",
+        "type": "number",
+        "description": "Total amount for all seats",
+        "options": null
+      },
+      {
+        "name": "SupplierName",
+        "type": "text",
+        "description": "Ticket supplier/agent name",
+        "options": null
+      },
+      {
+        "name": "SupplierContact",
+        "type": "text",
+        "description": "Supplier contact information",
+        "options": null
+      },
+      {
+        "name": "PaymentStatus",
+        "type": "text",
+        "description": "Payment status",
+        "options": [
+          "Paid",
+          "Partial",
+          "Pending"
+        ]
+      },
+      {
+        "name": "PaidAmount",
+        "type": "number",
+        "description": "Amount paid",
+        "options": null
+      },
+      {
+        "name": "PackageType",
+        "type": "text",
+        "description": "Package type",
+        "options": [
+          "Economy",
+          "Business",
+          "VIP"
+        ]
+      },
+      {
+        "name": "HotelInfo",
+        "type": "text",
+        "description": "Hotel information in Makkah and Madinah",
+        "options": null
+      },
+      {
+        "name": "TransportInfo",
+        "type": "text",
+        "description": "Ground transport information",
+        "options": null
+      },
+      {
+        "name": "VisaStatus",
+        "type": "text",
+        "description": "Visa processing status",
+        "options": [
+          "Not Started",
+          "In Process",
+          "Completed"
+        ]
+      },
+      {
+        "name": "Notes",
+        "type": "text",
+        "description": "Additional notes",
+        "options": null
+      },
+      {
+        "name": "Status",
+        "type": "text",
+        "description": "Booking status",
+        "options": [
+          "Active",
+          "Completed",
+          "Cancelled"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "airline",
+    "fields": [
+      {
+        "name": "AirlineName",
+        "type": "text",
+        "description": "Name of the airline",
+        "options": null
+      },
+      {
+        "name": "AirlineCode",
+        "type": "text",
+        "description": "IATA airline code",
+        "options": null
+      },
+      {
+        "name": "Country",
+        "type": "text",
+        "description": "Base country of airline",
+        "options": null
+      },
+      {
+        "name": "LogoUrl",
+        "type": "text",
+        "description": "URL to airline logo",
+        "options": null
+      },
+      {
+        "name": "PrimaryRoutes",
+        "type": "text",
+        "description": "Main routes operated",
+        "options": null
+      }
+    ]
+  },
+  {
+    "name": "airport",
+    "fields": [
+      {
+        "name": "AirportName",
+        "type": "text",
+        "description": "Name of the airport",
+        "options": null
+      },
+      {
+        "name": "AirportCode",
+        "type": "text",
+        "description": "IATA airport code",
+        "options": null
+      },
+      {
+        "name": "City",
+        "type": "text",
+        "description": "City where airport is located",
+        "options": null
+      },
+      {
+        "name": "Country",
+        "type": "text",
+        "description": "Country where airport is located",
+        "options": null
+      },
+      {
+        "name": "Flag",
+        "type": "text",
+        "description": "Country flag emoji",
+        "options": null
+      }
+    ]
+  }
+]

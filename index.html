@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Air Travel Management System</title>
+    <meta name="description" content="Comprehensive air travel ticket management system with booking, sales, and Umrah management">
+    <meta name="keywords" content="air travel, ticket management, booking, Umrah, travel agency">
+    <meta property="og:title" content="Air Travel Management System">
+    <meta property="og:description" content="Comprehensive air travel ticket management system">
+    <meta name="twitter:title" content="Air Travel Management System">
+    <meta name="twitter:description" content="Comprehensive air travel ticket management system">
+    
+    <link rel="manifest" href="./manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AirTravel">
+    <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+    <meta name="theme-color" content="#d4af37">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://resource.trickle.so/trickle_db.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --cream-50: #fefdf9;
+            --cream-100: #fef9f0;
+            --cream-200: #fcf0d9;
+            --cream-300: #f9e4b8;
+            --cream-400: #f5d085;
+            --cream-500: #f0b853;
+            --cream-600: #e19d2b;
+            --cream-700: #c4821c;
+            --cream-800: #a06818;
+            --cream-900: #7d5017;
+            
+            --luxury-gold: #d4af37;
+            --luxury-bronze: #cd7f32;
+            --luxury-pearl: #f8f6f0;
+            
+            --background: hsl(45 100% 96%);
+            --foreground: hsl(30 15% 15%);
+            --primary: hsl(40 45% 35%);
+            --secondary: hsl(42 30% 92%);
+            --muted: hsl(42 25% 94%);
+            --accent: hsl(38 35% 88%);
+            --destructive: hsl(0 75% 55%);
+            --border: hsl(40 20% 85%);
+            --card: hsl(45 50% 98%);
+            --popover: hsl(45 50% 98%);
+        }
+    }
+
+    @layer base {
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+        }
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes glow {
+        0% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        100% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+    }
+    
+    @keyframes luxury-fade {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    @keyframes velvet-slide {
+        from {
+            opacity: 0;
+            transform: translateX(-100%);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0%);
+        }
+    }
+
+    @layer components {
+        .mobile-nav-item {
+            @apply flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-lg transition-all duration-200;
+            color: var(--foreground);
+            opacity: 0.6;
+        }
+        
+        .mobile-nav-item.active {
+            background: linear-gradient(135deg, var(--luxury-gold), var(--luxury-bronze));
+            color: white;
+            opacity: 1;
+        }
+        
+        .mobile-nav-item:not(.active):active {
+            background-color: var(--secondary);
+            opacity: 0.8;
+        }
+        
+        .btn-primary {
+            @apply px-4 py-2 sm:px-6 sm:py-2.5 rounded-lg font-medium text-sm sm:text-base;
+            background: linear-gradient(135deg, var(--luxury-gold), var(--luxury-bronze));
+            color: white;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+        }
+        
+        .card {
+            @apply rounded-lg sm:rounded-xl p-4 sm:p-6;
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.08);
+            transition: all 0.3s ease-in-out;
+            animation: luxury-fade 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .input-field {
+            @apply w-full px-3 py-2 sm:px-4 sm:py-2.5 rounded-lg border text-sm sm:text-base;
+            border-color: var(--border);
+            background-color: var(--card);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--luxury-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer;
+            color: var(--foreground);
+            opacity: 0.7;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .sidebar-item:hover {
+            background-color: var(--secondary);
+            opacity: 1;
+            transform: translateX(4px);
+        }
+        
+        .sidebar-item.active {
+            background: linear-gradient(135deg, var(--luxury-gold), var(--luxury-bronze));
+            color: white;
+            opacity: 1;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .animate-luxury-fade {
+            animation: luxury-fade 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .animate-velvet-slide {
+            animation: velvet-slide 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/Modal.js"></script>
+    <script type="text/babel" src="components/Alert.js"></script>
+    <script type="text/babel" src="components/PWAInstallPrompt.js"></script>
+    <script type="text/babel" src="components/MobileBottomNav.js"></script>
+    <script type="text/babel" src="components/Sidebar.js"></script>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="modules/CountriesModule.js"></script>
+    <script type="text/babel" src="modules/PurchaseModule.js"></script>
+    <script type="text/babel" src="modules/BookingModule.js"></script>
+    <script type="text/babel" src="modules/UmrahModule.js"></script>
+    <script type="text/babel" src="modules/ReportsModule.js"></script>
+    <script type="text/babel" src="modules/UsersModule.js"></script>
+    <script type="text/babel" src="modules/SettingsModule.js"></script>
+    <script type="text/babel" src="modules/UmrahGroupTicketModule.js"></script>
+    <script type="text/babel" src="components/Dashboard.js"></script>
+    <script type="text/babel" src="utils/auth.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "air-travel-management",
+  "version": "1.0.0",
+  "description": "Comprehensive air travel ticket management system",
+  "scripts": {
+    "dev": "echo 'Open index.html in browser'",
+    "build": "echo 'No build step required - static files only'"
+  },
+  "keywords": [
+    "travel",
+    "ticket",
+    "management",
+    "umrah",
+    "booking"
+  ],
+  "author": "AirTravel Management",
+  "license": "MIT"
+}
